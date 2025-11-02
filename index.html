@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Abbas - AI Researcher & Software Engineer</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            --space-64: 64px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-24);
+        }
+
+        header {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-24) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-32);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .hero {
+            padding: var(--space-64) 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-24);
+        }
+
+        .hero .bio {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto var(--space-32);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .social-links a {
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: var(--space-12) var(--space-24);
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        section {
+            padding: var(--space-64) 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: var(--space-48);
+            text-align: center;
+            color: var(--color-text);
+        }
+
+        .experience-grid, .education-grid, .research-grid {
+            display: grid;
+            gap: var(--space-32);
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        .card .role {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+        }
+
+        .card .meta {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-16);
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: var(--space-12);
+            color: var(--color-text-secondary);
+        }
+
+        .card ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-32);
+        }
+
+        .project-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .project-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .project-card p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        .project-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-32);
+        }
+
+        .skill-category h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-12);
+        }
+
+        .skill-tag {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        footer {
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-32) 0;
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--color-surface);
+                flex-direction: column;
+                padding: var(--space-24);
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Mohamed Abbas</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 24px;">
+                    <img src="profile-photo.png" alt="Mohamed Abbas" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-primary); box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <h1 style="margin: 0;">Mohamed Abbas</h1>
+                </div>
+                <p class="subtitle">AI Researcher & Software Engineer</p>
+                <p class="bio">
+                    Computer Science student at AUC (GPA: 3.93) specializing in Natural Language Processing and Machine Translation. 
+                    Applied Scientist Intern at Microsoft Egypt, focusing on identity resolution and large-scale data mining. 
+                    Passionate about Arabic NLP and building scalable AI systems.
+                </p>
+                <div class="social-links">
+                    <a href="mailto:Mohamed_Ragab02@aucegypt.edu">Email</a>
+                    <a href="https://www.linkedin.com/in/mohamed-ragab-773b86244/" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/MohamedRagabAbbas?tab=repositories" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">Education</h2>
+                <div class="education-grid">
+                    <div class="card">
+                        <h3>American University in Cairo (AUC)</h3>
+                        <p class="role">B.Sc. in Computer Science, Minor in Mathematics</p>
+                        <p class="meta">Sep 2021 – Jan 2026 | Cairo, Egypt</p>
+                        <p class="meta">Major GPA: 3.96 | Overall GPA: 3.93</p>
+                        <ul>
+                            <li>USAID Scholarship Recipient</li>
+                            <li>Top 5 Ranking in Egyptian Collegiate Programming Contest</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>University of Nebraska</h3>
+                        <p class="role">Exchange Semester</p>
+                        <p class="meta">Sep 2023 – Jan 2024 | Nebraska, US</p>
+                        <ul>
+                            <li>Computer Vision, Artificial Intelligence</li>
+                            <li>Databases, Programming Concepts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-title">Work Experience</h2>
+                <div class="experience-grid">
+                    <div class="card">
+                        <h3>Microsoft Egypt</h3>
+                        <p class="role">Applied Scientist Intern</p>
+                        <p class="meta">Jul 2025 – Present | Clarity Team, Identity Scope</p>
+                        <ul>
+                            <li>Expanded identity-resolution coverage by mining UET Edge datasets, yielding 4× more MUID-MUID pairs</li>
+                            <li>Enriched signal features by parsing 34 new url params, discovering 18M additional cross-device pairs in 10 days</li>
+                            <li>Authored Azure Data Factory pipeline with daily monitoring scripts for same-day detection of failing extractors</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Money Fellows</h3>
+                        <p class="role">Software Engineer Intern</p>
+                        <p class="meta">Jul 2024 – Sep 2025 | Cairo, Egypt</p>
+                        <ul>
+                            <li>Integrated into team as Junior Software Engineer, participating in Agile ceremonies</li>
+                            <li>Refactored legacy codebases to .NET 8, applying clean architecture and microservices patterns</li>
+                            <li>Leveraged Entity Framework Core, LINQ, MediatR, CQRS, Redis caching, and FluentValidation</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>MawGood</h3>
+                        <p class="role">Founder and CEO</p>
+                        <p class="meta">Aug 2023 – Present | Cairo, Egypt</p>
+                        <ul>
+                            <li>Founded platform supporting employment of individuals with disabilities</li>
+                            <li>Collaboration with AUC Venture Lab</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="research">
+            <div class="container">
+                <h2 class="section-title">Research Experience</h2>
+                <div class="research-grid">
+                    <div class="card">
+                        <div style="display: flex; gap: 24px; margin-bottom: 16px;">
+                            <img src="mbzuai-photo.jpg" alt="MBZUAI Research Internship" style="width: 150px; height: 150px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div style="flex: 1;">
+                                <h3 style="margin-top: 0;">MBZUAI - UGRIP Research Intern</h3>
+                                <p class="role">Tokenization-free Machine Translation for Dialectal Arabic</p>
+                                <p class="meta">Jun 2025 | Abu Dhabi, UAE</p>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Co-developed tokenisation-free Arabic→English MT system: Pixel-M4 encoder + GPT-2 decoder</li>
+                            <li>Pre-trained on UNPC ar-en (73M sentence pairs) using 2 × Tesla A100 80GB GPUs</li>
+                            <li>Benchmarked AraBERT, ARBERT, and CAMeLBERT encoders</li>
+                            <li>Pixel-M4 doubled average BLEU on 24/25 MADAR dialects vs fine-tuned AraBERT baseline</li>
+                            <li>Supervised by Dr. Bashar Alhafni & Dr. Yova Kementchedjhieva</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>American University in Cairo</h3>
+                        <p class="role">Natural Language to SQL Query</p>
+                        <p class="meta">Aug 2024 – Jan 2025</p>
+                        <ul>
+                            <li>Developed model to transform natural language queries into SQL using NSText2SQL dataset</li>
+                            <li>Enhanced model accuracy to 22% through 24-day hyperparameter optimization and RAG system integration</li>
+                            <li>Applied QLoRA and 4-bit quantization for hardware-constrained fine-tuning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                
+                <!-- AI & Machine Learning Projects -->
+                <h3 style="font-size: 1.75rem; color: var(--color-primary); margin-bottom: 24px; margin-top: 32px;">🤖 AI & Machine Learning</h3>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>ArabianGPT2-124M-FromScratch</h3>
+                        <p>Engineered and trained large-scale GPT-2 model (124M parameters) from scratch using PyTorch for Arabic text generation</p>
+                        <a href="https://github.com/MohamedRagabAbbas/ArabianGPT2-124M-FromScratch" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Arabic Meter AI with BERT</h3>
+                        <p>BERT-based model for classification of Arabic poetic meters, trained on 1.9M+ lines of poetry using Hugging Face Transformers</p>
+                        <a href="https://github.com/MohamedRagabAbbas/ArabicMeterAI-with-BERT" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Transformer-EN2AR-From-Scratch</h3>
+                        <p>Machine translation Transformer model in PyTorch with self-attention mechanisms for English to Arabic real-time processing</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Transformer-EN2AR-From-Scratch" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Brain Tumor Detection (BCM-CNN)</h3>
+                        <p>Deep learning model for MRI scan analysis achieving 98% accuracy with VGG19 architecture using TensorFlow</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Brain-Tumor-Detection-and-Classification" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Cell Detection Computer Vision</h3>
+                        <p>Integrated MATLAB with YOLOv5 for image analysis and object detection with custom scripts for circle detection and distance calculation</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Cell-Detection-Computer-Vision" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Text Generation with RNNs</h3>
+                        <p>Explored LSTM networks for dynamic text generation with bidirectional architectures, optimizing sequence modeling</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Text-Generation-with-RNNs" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Twitter Sentiment Analysis</h3>
+                        <p>Analyzed 1.6 million tweets using Multinomial Naïve Bayes classifier achieving 96% accuracy in sentiment classification</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Twitter-Sentiment-Analysis-Machine-Learning-Project" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Poem Generation with Bigram Language Model</h3>
+                        <p>Implemented Bigram Language Model using PyTorch trained on Arabic text dataset for Arabic poetry generation</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Arabic-Poetry-Generation-with-Bigram-Language" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>AutoPricePro</h3>
+                        <p>Car price prediction using RandomForestRegressor achieving R-squared score of ~0.935 with feature engineering and data preprocessing</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Car-Price-Estimation" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <!-- Software Engineering Projects -->
+                <h3 style="font-size: 1.75rem; color: var(--color-primary); margin-bottom: 24px; margin-top: 48px;">💻 Software Engineering</h3>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>School Management System (ElSaher In Math)</h3>
+                        <p>Full-stack system with website, dashboard, and mobile app using ASP.NET Core 7, Blazor WebAssembly, and Blazor-MAUI. Deployed for 6 months with teacher collaboration</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Sschool-Management-System-ElSaher-In-Math" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Rate-AUC-Professors</h3>
+                        <p>Student-driven rating platform for AUC professors with anonymous ratings and material sharing. Built with ASP.NET Core 7 backend and React frontend</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Rate-AUC-Professors" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Sabeel's Organization Website</h3>
+                        <p>Website for Sabeel's organization using ASP.NET Core 7 backend and Angular frontend with Entity Framework and Microsoft SQL Server</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Sabeel" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Examify</h3>
+                        <p>End-to-end exam creation and management solution with Angular frontend and ASP.NET Core 7 backend, featuring RESTful API integration</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Examify" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>MawGood Platform</h3>
+                        <p>Platform enhancing employment opportunities for individuals with disabilities. Built with Angular and ASP.NET Core with JWT authentication</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Mawgood" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+
+                <!-- Systems & Computer Architecture Projects -->
+                <h3 style="font-size: 1.75rem; color: var(--color-primary); margin-bottom: 24px; margin-top: 48px;">⚙️ Systems & Computer Architecture</h3>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>RISC-V Pipelined Processor (Verilog)</h3>
+                        <p>Designed pipelined RISC-V processor in Verilog supporting 40 RISCV-32I ISA instructions, deployed on Nexys A7-100T FPGA using Vivado</p>
+                        <a href="https://github.com/MohamedRagabAbbas/RISC-V-Pipelined-Processor" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>RISC-V Simulator</h3>
+                        <p>Simulator supporting all 40 RV32I base integer instruction set according to RISC-V ISA specifications. Implemented in C++</p>
+                        <a href="https://github.com/MohamedRagabAbbas/RISC-V-simulator" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Signed Sequential 8-bit Multiplier (Verilog)</h3>
+                        <p>8-bit signed multiplier designed in Logisim-Evolution and implemented in Verilog on Xilinx Artix 7 FPGA Basys 3 board</p>
+                        <a href="https://github.com/yousef-mansour/Sequential-Signed-Multiplier" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Tomasulo Algorithm Simulation</h3>
+                        <p>C++ simulation of Tomasulo algorithm demonstrating dynamic scheduling and out-of-order execution in modern processors</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Tomasulo-Simulation" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Plagiarism Detection Algorithms</h3>
+                        <p>Suite of string matching algorithms (Rabin-Karp, KMP, Boyer-Moore, Hamming Distance) in C++ for plagiarism detection</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Plagiarism-detection-Algorithms-" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                    <div class="project-card">
+                        <h3>Quine-McCluskey Logic Minimization</h3>
+                        <p>Boolean minimizer algorithm in C++ with truth table generation, expression conversion, and canonical SOP/POS computation</p>
+                        <a href="https://github.com/MohamedRagabAbbas/Quine-McCluskey-Logic-Minimization" class="project-link" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Languages</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C/C++</span>
+                            <span class="skill-tag">C#</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>ML/AI Frameworks</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PyTorch</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">Hugging Face</span>
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">Scikit-learn</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Web Frameworks</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">ASP.NET Core</span>
+                            <span class="skill-tag">Entity Framework</span>
+                            <span class="skill-tag">Angular</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Blazor</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Technologies</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Azure</span>
+                            <span class="skill-tag">CI/CD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Mohamed Abbas. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Add active state to navigation on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.style.color = '';
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.style.color = 'var(--color-primary)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
